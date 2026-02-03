@@ -1,0 +1,10 @@
+schema example_doc {
+  document example_doc {
+    field title type string {
+      indexing: summary | index
+    }
+    field body type string {
+      indexing: summary
+    }
+  }
+}
