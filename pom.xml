@@ -21,7 +21,7 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <it.excludes>**/*IT.java</it.excludes>
-    <vespa.feed.client.version>8.631.39</vespa.feed.client.version>
+    <vespa.feed.client.version>8.677.31</vespa.feed.client.version>
     <spark.version>3.5.1</spark.version>
     <scala.binary.version>2.12</scala.binary.version>
     <junit.version>5.10.2</junit.version>
