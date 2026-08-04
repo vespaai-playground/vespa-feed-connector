@@ -39,7 +39,7 @@
         <artifactId>vespa-feed-client</artifactId>
         <version>${vespa.feed.client.version}</version>
       </dependency>
-      <!-- Pin BouncyCastle >= 1.85: vespa-feed-client still pulls 1.84 (17 Mend CVEs) -->
+      <!-- Pin BouncyCastle 1.85 (exact) — CVE fixes; upstream vespa-feed-client still manages 1.84 -->
       <dependency>
         <groupId>org.bouncycastle</groupId>
         <artifactId>bcprov-jdk18on</artifactId>
