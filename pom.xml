@@ -21,13 +21,14 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <it.excludes>**/*IT.java</it.excludes>
-    <vespa.feed.client.version>8.677.31</vespa.feed.client.version>
-    <spark.version>3.5.1</spark.version>
+    <vespa.feed.client.version>8.731.17</vespa.feed.client.version>
+    <spark.version>3.5.9</spark.version>
     <scala.binary.version>2.12</scala.binary.version>
-    <junit.version>5.10.2</junit.version>
-    <mockito.version>5.12.0</mockito.version>
-    <jacoco.version>0.8.12</jacoco.version>
-    <slf4j.version>2.0.13</slf4j.version>
+    <bouncycastle.version>1.85</bouncycastle.version>
+    <junit.version>6.1.2</junit.version>
+    <mockito.version>5.23.0</mockito.version>
+    <jacoco.version>0.8.15</jacoco.version>
+    <slf4j.version>2.0.18</slf4j.version>
     <spark.test.argLine>--add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=java.base/sun.security.action=ALL-UNNAMED</spark.test.argLine>
   </properties>
 
@@ -37,6 +38,22 @@
         <groupId>com.yahoo.vespa</groupId>
         <artifactId>vespa-feed-client</artifactId>
         <version>${vespa.feed.client.version}</version>
+      </dependency>
+      <!-- Pin BouncyCastle 1.85 (exact) — CVE fixes; upstream vespa-feed-client still manages 1.84 -->
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcpkix-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcutil-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.spark</groupId>
@@ -67,7 +84,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.13.0</version>
+          <version>3.15.0</version>
           <configuration>
             <release>${maven.compiler.release}</release>
           </configuration>
@@ -75,7 +92,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.3.1</version>
+          <version>3.5.6</version>
           <configuration>
             <excludes>
               <exclude>${it.excludes}</exclude>
